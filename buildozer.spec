@@ -17,6 +17,8 @@ android.ndk_api = 21
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.allow_backup = False
+android.sdk_path =
+android.ndk_path =
 p4a.branch = v2024.01.21
 
 [buildozer]
