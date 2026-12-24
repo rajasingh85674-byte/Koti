@@ -138,3 +138,43 @@ def candle_opacity(selected: bool) -> float:
 def touch_target_dp() -> int:
     """Minimum interactive width/height to apply with Kivy dp()."""
     return int(THEME["min_touch_target_dp"])
+
+from kivy.utils import get_color_from_hex
+
+_DARK = {"ok": "#3DDC97", "danger": "#FF6B6B",
+         "text": "#E6EAF2", "a1": "#7AA2FF"}
+_as_hex = isinstance(P["text"], str)
+P.update({k: v if _as_hex else get_color_from_hex(v)
+          for k, v in _DARK.items()})
+
+from kivy.utils import get_color_from_hex
+
+_DARK = {"ok": "#3DDC97", "danger": "#FF6B6B",
+         "text": "#E6EAF2", "a1": "#7AA2FF"}
+_as_hex = isinstance(P["text"], str)
+P.update({k: v if _as_hex else get_color_from_hex(v)
+          for k, v in _DARK.items()})
+
+from kivy.utils import get_color_from_hex
+
+_DARK = {"ok": "#3DDC97", "danger": "#FF6B6B",
+         "text": "#E6EAF2", "a1": "#7AA2FF"}
+_as_hex = isinstance(P["text"], str)
+P.update({k: v if _as_hex else get_color_from_hex(v)
+          for k, v in _DARK.items()})
+
+from kivy.utils import get_color_from_hex
+
+_DARK = {"ok": "#3DDC97", "danger": "#FF6B6B",
+         "text": "#E6EAF2", "a1": "#7AA2FF"}
+_as_hex = isinstance(P["text"], str)
+P.update({k: v if _as_hex else get_color_from_hex(v)
+          for k, v in _DARK.items()})
+
+from kivy.utils import get_color_from_hex
+
+_DARK = {"ok": "#3DDC97", "danger": "#FF6B6B",
+         "text": "#E6EAF2", "a1": "#7AA2FF"}
+_as_hex = isinstance(P["text"], str)
+P.update({k: v if _as_hex else get_color_from_hex(v)
+          for k, v in _DARK.items()})
