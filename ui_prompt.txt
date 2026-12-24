@@ -1,0 +1,1 @@
+Read UI_DESIGN_RULE.md, theme.py, ui_cards.py, and ui_hud.py. Route this UI design task to the best available UI model via OmniRoute (or act as senior mobile UI engineer if manual) and update app look, layout, spacing, and buttons for dark-mode Android without breaking imports.
