@@ -1571,9 +1571,17 @@ class PnlPanel(HudFrame):
         self.lbl_balance.text = "[b][color=%s]%s[/color][/b]" % (hex_of(col), inr(s["balance"]))
         self.lbl_sub.text = esc(("LIVE BALANCE (broker equity + open P&L)" if e["live"] else
                                  "NOT CONNECTED - preview only") + ((" | " + e["note"]) if e["note"] else ""))
-        self.grid.set("WINNINGS", inr(s["profit"]), P["ok"])
-        self.grid.set("LOSSES", inr(-s["loss"]) if s["loss"] else inr(0), P["danger"] if s["loss"] else P["text"])
-        self.grid.set("NET P&L", inr(s["net"]), self._tone(s["net"]))
-        self.grid.set("TODAY", inr(e["day_net"]), self._tone(e["day_net"]))
-        self.grid.set("OPEN P&L", inr(e["open_pnl"]), self._tone(e["open_pnl"]))
-        self.grid.set("TRADES", "%d  (W %d / L %d)" % (e["trades"], e["wins"], e["losses"]), P["a1"])
+        self.grid.cols = 2
+        self.grid.spacing = (dp(8), dp(8))
+        self.grid.padding = (dp(12), dp(12))
+        losses = -s["loss"] if s["loss"] else 0
+        cells = (
+            ("NET P&L", inr(s["net"]), self._tone(s["net"])),
+            ("TODAY", inr(e["day_net"]), self._tone(e["day_net"])),
+            ("OPEN P&L", inr(e["open_pnl"]), self._tone(e["open_pnl"])),
+            ("TRADES", "%d  (W %d / L %d)" % (e["trades"], e["wins"], e["losses"]), P["a1"]),
+            ("WINNINGS", inr(s["profit"]), P["ok"]),
+            ("LOSSES", inr(losses), P["danger"] if s["loss"] else P["text"]),
+        )
+        for label, value, color in cells:
+            self.grid.set(label, value, color)
